@@ -1,21 +1,21 @@
-# Hammar Joree
+Hammar Joree
 
 A mobile-first React + Vite starter website and PWA for the Hammar Joree Community & Life Partner Platform.
 
-## Local development
+Local development
 ```bash
 npm install
 npm run dev
 ```
 
-## Production build
+Production build
 ```bash
 npm run build
 ```
 
 The static production files are generated in `dist/`.
 
-## Cloudflare Pages settings
+Cloudflare Pages settings
 - Framework preset: Vite
 - Build command: `npm run build`
 - Build output directory: `dist`
