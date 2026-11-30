@@ -1,4 +1,7 @@
-Hammar Joree
+Hammar Joree<img width="150" height="150" alt="1000069432" src="https://github.com/user-attachments/assets/532b3f94-5477-410c-b6e5-c139660d6f73" />
+<img width="150" height="150" alt="1000069438" src="https://github.com/user-attachments/assets/c1e6e263-a123-449b-b3c7-73afd3b953da" />
+<img width="150" height="150" alt="1000069436" src="https://github.com/user-attachments/assets/487109cb-1e12-4631-b0de-76e81af1bef4" />
+
 
 A mobile-first React + Vite starter website and PWA for the Hammar Joree Community & Life Partner Platform.
 
