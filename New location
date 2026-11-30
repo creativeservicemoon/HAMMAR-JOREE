@@ -1,0 +1,6 @@
+main.jsx /src/main.jsx
+/App.jsx /src/App.jsx
+/style.css /src/style.css
+/favicon.svg /public/favicon.svg
+/pwa-192.svg /public/pwa-192.svg
+/pwa-512.svg /public/pwa-512.svg
