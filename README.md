@@ -1,55 +1,24 @@
-❤️ HAMMAR JOREE
+# Hammar Joree
 
-साथ भी... हमेशा भी...
+A mobile-first React + Vite starter website and PWA for the Hammar Joree Community & Life Partner Platform.
 
-Bihari Community & Life Partner Platform
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-HAMMAR JOREE is a community-focused digital platform designed to connect people from Bihari society, helping them build meaningful friendships, community connections and lifelong relationships.
+## Production build
+```bash
+npm run build
+```
 
-"HAMMAR JOREE Logo" (public/hammar-joree-logo.png)
+The static production files are generated in `dist/`.
 
-🌟 Key Features
+## Cloudflare Pages settings
+- Framework preset: Vite
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Production branch: `main`
 
-- 👥 Bihari Community Connections
-- ❤️ Life Partner Discovery
-- 🤝 Community Networking
-- 🔒 Private Chat After Mutual Match
-- 🌐 Hindi, Bhojpuri and English Support
-- 💎 Free and Premium Membership
-- 📱 Mobile-Friendly Website and PWA
-
-🎨 Brand Identity
-
-- Brand Name: HAMMAR JOREE
-- Founder: Moon Das
-- Primary Colour: Maroon
-- Secondary Colour: Gold
-- Background: White
-- Languages: Hindi, Bhojpuri and English
-
-🛠️ Technology
-
-- React.js
-- Vite
-- JavaScript
-- CSS
-- Cloudflare
-- GitHub
-
-🚀 Project Status
-
-Website and Progressive Web App (PWA) development in progress.
-
-🌍 Website
-
-https://hammarjoree.online
-
-👨‍💻 Founder
-
-Moon Das
-
-HAMMAR JOREE — साथ भी... हमेशा भी...
-
-© 2026 HAMMAR JOREE. All Rights Reserved.
-
-
+This starter is a public landing page only. Registration, authentication, member profiles, matching, private chat, payments and admin moderation are not implemented yet. Add secure backend functionality before accepting real member data.
