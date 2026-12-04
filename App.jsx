@@ -109,3 +109,4 @@ export default function App() {
     </div>
   )
 }
+import { supabase } from './utils/supabase';
