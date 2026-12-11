@@ -46,7 +46,7 @@ const communities = ['कनौजिया • Kanaujia', 'मोगाहि�
 
 export default function App() {
   const [language, setLanguage] = useState('Hindi')
-  const t = copy[language]
+  const t = {copy[language]};
   return (
     <div className="page">
       <header className="topbar">
