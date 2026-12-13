@@ -1,3 +1,6 @@
+import React, { useState, useEffect } from 'react';
+import './style.css';
+import { supabase } from './supabase';   
 import React, { useState } from 'react';
 import { supabase } from './supabase';
 import './style.css';
@@ -360,6 +363,3 @@ export default function App() {
     </div>
   );
 }
-   import React, { useState, useEffect } from 'react';
-import './style.css';
-import { supabase } from './supabase';   
