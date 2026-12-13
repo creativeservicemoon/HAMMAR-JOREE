@@ -273,3 +273,74 @@ footer p, footer small {
     grid-template-columns: 1fr;
   }
 }
+/* HAMMAR JOREE Authentication Forms */
+
+.auth-panel {
+  position: relative;
+  max-width: 460px;
+  width: calc(100% - 32px);
+  margin: 30px auto;
+  padding: 28px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #292929;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.auth-panel h2 {
+  margin-bottom: 10px;
+}
+
+.close-notice {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.auth-form button {
+  width: 100%;
+  padding: 14px;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-message {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f0f7f0;
+  overflow-wrap: anywhere;
+}
+
+.auth-switch {
+  border: none;
+  background: transparent;
+  color: #9b3151;
+  font-weight: bold;
+  cursor: pointer;
+}
