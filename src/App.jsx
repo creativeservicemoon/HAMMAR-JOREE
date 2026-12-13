@@ -5,7 +5,26 @@ import React, { useState } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
-export default function App() {
+export default function App(const [session, setSession] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
+
+useEffect(() => {
+  const {
+    data: { subscription }
+  } = supabase.auth.onAuthStateChange((event, session) => {
+    setSession(session);
+
+    if (session?.user?.email_confirmed_at) {
+      setMenu('Dashboard');
+    } else if (event === 'SIGNED_OUT') {
+      setMenu('Home');
+    }
+
+    setAuthLoading(false);
+  });
+
+  return () => subscription.unsubscribe();
+}, []);) {
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
 
