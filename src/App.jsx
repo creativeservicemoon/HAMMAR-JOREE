@@ -1,9 +1,18 @@
 import React, { useState } from 'react';
+import { supabase } from './supabase';
 import './style.css';
 
 export default function App() {
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const copy = {
     English: {
@@ -46,24 +55,132 @@ export default function App() {
     ['🛡️', 'Community Safety', 'Respectful connections and member protection.']
   ];
 
+  function openPanel(panel) {
+    setMenu(panel);
+    setMessage('');
+    setPassword('');
+    setConfirmPassword('');
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    setMessage('');
+
+    if (password.length < 8) {
+      setMessage('Password must contain at least 8 characters.');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setMessage('Passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            full_name: fullName.trim()
+          },
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        setMessage('Account created successfully! You are now signed in.');
+      } else {
+        setMessage(
+          'Registration successful! Please check your email and verify your account.'
+        );
+      }
+
+      setFullName('');
+      setEmail('');
+      setPassword('');
+      setConfirmPassword('');
+
+    } catch (error) {
+      setMessage(error.message || 'Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    setMessage('');
+    setLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+
+      if (error) throw error;
+
+      setMessage('Login successful! Welcome to HAMMAR JOREE.');
+      setPassword('');
+
+    } catch (error) {
+      setMessage(error.message || 'Login failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const featuresSection = (
+    <section className="section features">
+      <span className="eyebrow">CONNECT · DISCOVER · GROW</span>
+      <h2>{t.features}</h2>
+      <div className="feature-grid">
+        {features.map(([icon, title, detail]) => (
+          <article className="feature-card" key={title}>
+            <span>{icon}</span>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+
   return (
     <div className="app">
       <header className="topbar">
         <a className="brand" href="#home">
           <span className="brand-icon">♥</span>
-          <span>HAMMAR JOREE<small>हमार जोड़ी</small></span>
+          <span>
+            HAMMAR JOREE
+            <small>हमार जोड़ी</small>
+          </span>
         </a>
-        <select value={language} onChange={e => setLanguage(e.target.value)}>
+
+        <select
+          value={language}
+          onChange={e => setLanguage(e.target.value)}
+        >
           <option>English</option>
           <option>Hindi</option>
           <option>Bhojpuri</option>
         </select>
-        <button className="login" onClick={() => setMenu('Login')}>{t.login}</button>
+
+        <button className="login" onClick={() => openPanel('Login')}>
+          {t.login}
+        </button>
       </header>
 
       <nav className="navigation">
         {['Home', 'Community', 'About'].map(item => (
-          <a key={item} href={'#' + item.toLowerCase()}>{item}</a>
+          <a key={item} href={'#' + item.toLowerCase()}>
+            {item}
+          </a>
         ))}
       </nav>
 
@@ -73,11 +190,19 @@ export default function App() {
             <span className="eyebrow">BIHARI COMMUNITY PLATFORM</span>
             <h1>{t.heading}</h1>
             <p>{t.intro}</p>
-            <button className="primary" onClick={() => setMenu('Register')}>
+
+            <button
+              className="primary"
+              onClick={() => openPanel('Register')}
+            >
               {t.join} →
             </button>
-            <p className="trust">A place for community, friendship and meaningful relationships.</p>
+
+            <p className="trust">
+              A place for community, friendship and meaningful relationships.
+            </p>
           </div>
+
           <div className="hero-symbol">
             <span>♥</span>
             <strong>हमार जोड़ी</strong>
@@ -88,40 +213,141 @@ export default function App() {
         <section className="section" id="community">
           <span className="eyebrow">OUR ROOTS · OUR CONNECTIONS</span>
           <h2>{t.community}</h2>
-          <p>Celebrating the diversity, traditions and culture of Bihari society.</p>
+          <p>
+            Celebrating the diversity, traditions and culture of Bihari society.
+          </p>
+
           <div className="community-tags">
-            {['Kanaujiya', 'Mogahiya', 'Belauver', 'Rajak', 'Other Bihari Communities'].map(x => (
+            {[
+              'Kanaujiya',
+              'Mogahiya',
+              'Belauver',
+              'Rajak',
+              'Other Bihari Communities'
+            ].map(x => (
               <span key={x}>{x}</span>
             ))}
           </div>
         </section>
 
-        <section className="section features">
-          <span className="eyebrow">CONNECT · DISCOVER · GROW</span>
-          <h2>{t.features}</h2>
-          <div className="feature-grid">
-            {features.map(([icon, title, detail]) => (
-              <article className="feature-card" key={title}>
-                <span>{icon}</span>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {featuresSection}
 
         <section className="about" id="about">
           <h2>{t.about}</h2>
-          <p>HAMMAR JOREE is being developed as a Bihari community and life partner platform, founded by Moon Das.</p>
-          <p>Our goal is to encourage respectful connections while celebrating shared culture and community.</p>
+          <p>
+            HAMMAR JOREE is being developed as a Bihari community and life
+            partner platform, founded by Moon Das.
+          </p>
+          <p>
+            Our goal is to encourage respectful connections while celebrating
+            shared culture and community.
+          </p>
         </section>
 
         {menu !== 'Home' && (
-          <div className="notice">
-            <button onClick={() => setMenu('Home')}>✕</button>
-            <h3>{menu}</h3>
-            <p>This feature is planned for the next development phase.</p>
-            <p>Secure registration and login will be enabled after backend integration.</p>
+          <div className="notice auth-panel">
+            <button
+              type="button"
+              className="close-notice"
+              onClick={() => openPanel('Home')}
+              aria-label="Close"
+            >
+              ✕
+            </button>
+
+            <h2>
+              {menu === 'Register'
+                ? 'Create Your Account'
+                : 'Welcome Back'}
+            </h2>
+
+            <p>
+              {menu === 'Register'
+                ? 'Join the HAMMAR JOREE community.'
+                : 'Login to your HAMMAR JOREE account.'}
+            </p>
+
+            <form
+              onSubmit={menu === 'Register' ? handleRegister : handleLogin}
+              className="auth-form"
+            >
+              {menu === 'Register' && (
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  value={fullName}
+                  onChange={e => setFullName(e.target.value)}
+                  autoComplete="name"
+                  required
+                />
+              )}
+
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                autoComplete="email"
+                required
+              />
+
+              <input
+                type="password"
+                placeholder="Password (minimum 8 characters)"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                autoComplete={
+                  menu === 'Register' ? 'new-password' : 'current-password'
+                }
+                minLength={8}
+                required
+              />
+
+              {menu === 'Register' && (
+                <input
+                  type="password"
+                  placeholder="Confirm Password"
+                  value={confirmPassword}
+                  onChange={e => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                  required
+                />
+              )}
+
+              <button
+                type="submit"
+                className="primary"
+                disabled={loading}
+              >
+                {loading
+                  ? 'Please wait...'
+                  : menu === 'Register'
+                    ? 'Create Your Account'
+                    : 'Login'}
+              </button>
+            </form>
+
+            {message && (
+              <p className="auth-message" role="status">
+                {message}
+              </p>
+            )}
+
+            <p>
+              {menu === 'Register'
+                ? 'Already have an account?'
+                : 'New to HAMMAR JOREE?'}
+              {' '}
+              <button
+                type="button"
+                className="auth-switch"
+                onClick={() => openPanel(
+                  menu === 'Register' ? 'Login' : 'Register'
+                )}
+              >
+                {menu === 'Register' ? 'Login' : 'Create Your Account'}
+              </button>
+            </p>
           </div>
         )}
       </main>
@@ -134,3 +360,4 @@ export default function App() {
     </div>
   );
 }
+      
