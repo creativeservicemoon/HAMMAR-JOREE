@@ -1,30 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import './style.css';
-import { supabase } from './supabase';   
 import React, { useState } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
-export default function App(const [session, setSession] = useState(null);
-const [authLoading, setAuthLoading] = useState(true);
-
-useEffect(() => {
-  const {
-    data: { subscription }
-  } = supabase.auth.onAuthStateChange((event, session) => {
-    setSession(session);
-
-    if (session?.user?.email_confirmed_at) {
-      setMenu('Dashboard');
-    } else if (event === 'SIGNED_OUT') {
-      setMenu('Home');
-    }
-
-    setAuthLoading(false);
-  });
-
-  return () => subscription.unsubscribe();
-}, []);) {
+export default function App() {
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
 
