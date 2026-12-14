@@ -14,6 +14,70 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
+  export default function App() {
+  const [language, setLanguage] = useState('English');
+  const [menu, setMenu] = useState('Home');
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  // ADD AUTHENTICATION CODE HERE
+
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const checkSession = async () => {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (!mounted) return;
+
+      if (!error) {
+        setSession(data.session);
+
+        if (data.session?.user?.email_confirmed_at) {
+          setMenu('Dashboard');
+        }
+      }
+
+      setAuthLoading(false);
+    };
+
+    checkSession();
+
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (!mounted) return;
+
+      setSession(newSession);
+
+      if (newSession?.user?.email_confirmed_at) {
+        setMenu('Dashboard');
+      }
+
+      if (event === 'SIGNED_OUT') {
+        setMenu('Home');
+      }
+
+      setAuthLoading(false);
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // YOUR EXISTING TRANSLATIONS START HERE
+
   const copy = {
     English: {
       heading: 'Find your connection. Celebrate your community.',
