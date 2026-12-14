@@ -26,7 +26,52 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // ADD AUTHENTICATION CODE HERE
+const [session, setSession] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
+
+useEffect(() => {
+  let mounted = true;
+
+  const {
+    data: { subscription }
+  } = supabase.auth.onAuthStateChange((event, newSession) => {
+    if (!mounted) return;
+
+    setSession(newSession);
+
+    if (newSession?.user?.email_confirmed_at) {
+      setMenu('Dashboard');
+    } else if (event === 'SIGNED_OUT') {
+      setMenu('Home');
+    }
+
+    setAuthLoading(false);
+  });
+
+  async function loadSession() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (!mounted) return;
+
+    if (!error) {
+      setSession(data.session);
+
+      if (data.session?.user?.email_confirmed_at) {
+        setMenu('Dashboard');
+      }
+    }
+
+    setAuthLoading(false);
+  }
+
+  loadSession();
+
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
+    
 
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -308,7 +353,34 @@ export default function App() {
           </p>
         </section>
 
-        {menu !== 'Home' && (
+        {menu === 'Dashboard' && session ? (
+  <div className="notice auth-panel">
+    <h2>Welcome to Hammar Joree!</h2>
+    <p>Welcome, {session.user.email}</p>
+    <h3>Member Dashboard</h3>
+
+    <button onClick={() => openPanel('My Profile')}>
+      My Profile
+    </button>
+
+    <button onClick={() => openPanel('Find a Life Partner')}>
+      Find a Life Partner
+    </button>
+
+    <button onClick={() => openPanel('Community')}>
+      Community Members
+    </button>
+
+    <button
+      onClick={async () => {
+        const { error } = await supabase.auth.signOut();
+        if (error) setMessage(error.message);
+      }}
+    >
+      Logout
+    </button>
+  </div>
+) : menu !== 'Home' && (
           <div className="notice auth-panel">
             <button
               type="button"
