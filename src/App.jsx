@@ -72,7 +72,6 @@ useEffect(() => {
   };
 }, []);
     
-
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -120,9 +119,7 @@ useEffect(() => {
       subscription.unsubscribe();
     };
   }, []);
-
   // YOUR EXISTING TRANSLATIONS START HERE
-
   const copy = {
     English: {
       heading: 'Find your connection. Celebrate your community.',
