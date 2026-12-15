@@ -32,6 +32,40 @@ const [authLoading, setAuthLoading] = useState(true);
 useEffect(() => {
   let mounted = true;
 
+  // Check existing login session
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (!mounted) return;
+
+    setSession(session);
+
+    if (session?.user) {
+      setMenu('Dashboard');
+    }
+
+    setAuthLoading(false);
+  });
+
+  // Listen for login and logout changes
+  const {
+    data: { subscription }
+  } = supabase.auth.onAuthStateChange((event, newSession) => {
+    if (!mounted) return;
+
+    setSession(newSession);
+
+    if (event === 'SIGNED_IN' && newSession?.user) {
+      setMenu('Dashboard');
+    } else if (event === 'SIGNED_OUT') {
+      setMenu('Home');
+    }
+  });
+
+  return () => {
+    mounted = false;
+    subscription.unsubscribe();
+  };
+}, []);
+
   const {
     data: { subscription }
   } = supabase.auth.onAuthStateChange((event, newSession) => {
