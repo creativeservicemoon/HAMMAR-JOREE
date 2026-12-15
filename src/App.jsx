@@ -152,7 +152,9 @@ useEffect(() => {
       subscription.unsubscribe();
     };
   }, []);
+
   // YOUR EXISTING TRANSLATIONS START HERE
+  
   const copy = {
     English: {
       heading: 'Find your connection. Celebrate your community.',
