@@ -14,7 +14,6 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  export default function App() {
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
 
