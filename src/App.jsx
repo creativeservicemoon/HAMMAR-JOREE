@@ -152,6 +152,7 @@ useEffect(() => {
       subscription.unsubscribe();
     };
   }, []);
+  
   // YOUR EXISTING TRANSLATIONS START HERE
   const copy = {
     English: {
