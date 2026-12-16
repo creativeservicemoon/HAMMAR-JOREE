@@ -344,3 +344,11 @@ footer p, footer small {
   font-weight: bold;
   cursor: pointer;
 }
+
+/* Hammar Joree Logo */
+.brand-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  vertical-align: middle;
+}
