@@ -3,108 +3,26 @@ import { supabase } from './supabase';
 import './style.css';
 
 export default function App() {
+  // Language and navigation
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
+  const [dashboardSection, setDashboardSection] = useState('Dashboard');
 
+  // Registration and login
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
+  // Messages and loading
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const [language, setLanguage] = useState('English');
-  const [menu, setMenu] = useState('Home');
+  // Supabase authentication
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-
-  const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false);
-
-const [session, setSession] = useState(null);
-const [authLoading, setAuthLoading] = useState(true);
-
-useEffect(() => {
-  let mounted = true;
-
-  // Check existing login session
-  supabase.auth.getSession().then(({ data: { session } }) => {
-    if (!mounted) return;
-
-    setSession(session);
-
-    if (session?.user) {
-      setMenu('Dashboard');
-    }
-
-    setAuthLoading(false);
-  });
-// Listen for login and logout changes
-  const {
-    data: { subscription }
-  } = supabase.auth.onAuthStateChange((event, newSession) => {
-    if (!mounted) return;
-
-    setSession(newSession);
-
-    if (event === 'SIGNED_IN' && newSession?.user) {
-      setMenu('Dashboard');
-    } else if (event === 'SIGNED_OUT') {
-      setMenu('Home');
-    }
-  });
-
-  return () => {
-    mounted = false;
-    subscription.unsubscribe();
-  };
-}, []);
-const {
-    data: { subscription }
-  } = supabase.auth.onAuthStateChange((event, newSession) => {
-    if (!mounted) return;
-
-    setSession(newSession);
-
-    if (newSession?.user?.email_confirmed_at) {
-      setMenu('Dashboard');
-    } else if (event === 'SIGNED_OUT') {
-      setMenu('Home');
-    }
-
-    setAuthLoading(false);
-  });
-
-  async function loadSession() {
-    const { data, error } = await supabase.auth.getSession();
-
-    if (!mounted) return;
-
-    if (!error) {
-      setSession(data.session);
-
-      if (data.session?.user?.email_confirmed_at) {
-        setMenu('Dashboard');
-      }
-    }
-
-    setAuthLoading(false);
-  }
-
-  loadSession();
-
-  return () => {
-    mounted = false;
-    subscription.unsubscribe();
-  };
-}, []);
-const [session, setSession] = useState(null);
-const [authLoading, setAuthLoading] = useState(true);
-
+  // Check existing session and listen for authentication changes
   useEffect(() => {
     let mounted = true;
 
@@ -116,15 +34,15 @@ const [authLoading, setAuthLoading] = useState(true);
       if (!error) {
         setSession(data.session);
 
-        if (data.session?.user?.email_confirmed_at) {
+        if (data.session?.user) {
           setMenu('Dashboard');
+        } else {
+          setMenu('Home');
         }
       }
 
       setAuthLoading(false);
     };
-
-    checkSession();
 
     const {
       data: { subscription }
@@ -133,23 +51,28 @@ const [authLoading, setAuthLoading] = useState(true);
 
       setSession(newSession);
 
-      if (newSession?.user?.email_confirmed_at) {
+      if (event === 'SIGNED_IN' && newSession?.user) {
         setMenu('Dashboard');
+        setDashboardSection('Dashboard');
+        setMessage('Welcome to HAMMAR JOREE!');
       }
 
       if (event === 'SIGNED_OUT') {
         setMenu('Home');
+        setDashboardSection('Dashboard');
+        setMessage('');
       }
-
-      setAuthLoading(false);
     });
+
+    checkSession();
 
     return () => {
       mounted = false;
       subscription.unsubscribe();
     };
   }, []);
-  // YOUR EXISTING TRANSLATIONS START HERE
+
+  // Website translations
   const copy = {
     English: {
       heading: 'Find your connection. Celebrate your community.',
@@ -160,6 +83,7 @@ const [authLoading, setAuthLoading] = useState(true);
       features: 'What You Can Discover',
       about: 'About Hammar Joree'
     },
+
     Hindi: {
       heading: 'अपना रिश्ता खोजें, अपनी संस्कृति से जुड़ें।',
       intro: 'बिहारी समाज के लोगों के लिए एक सामुदायिक मंच, जहाँ आप दोस्ती और जीवनसाथी की तलाश कर सकते हैं।',
@@ -169,6 +93,7 @@ const [authLoading, setAuthLoading] = useState(true);
       features: 'हमारी सुविधाएं',
       about: 'हमार जोड़ी के बारे में'
     },
+
     Bhojpuri: {
       heading: 'आपन रिश्ता खोजीं, आपन समाज से जुड़ीं।',
       intro: 'बिहारी समाज के लोग खातिर एगो सामुदायिक मंच, जहाँ दोस्ती आ जीवनसाथी के तलाश कर सकत बानी।',
@@ -182,6 +107,7 @@ const [authLoading, setAuthLoading] = useState(true);
 
   const t = copy[language];
 
+  // Website features
   const features = [
     ['👤', 'Member Profiles', 'Create your personal community profile.'],
     ['❤️', 'Find a Life Partner', 'Discover compatible people.'],
@@ -191,6 +117,7 @@ const [authLoading, setAuthLoading] = useState(true);
     ['🛡️', 'Community Safety', 'Respectful connections and member protection.']
   ];
 
+  // Open website panels
   function openPanel(panel) {
     setMenu(panel);
     setMessage('');
@@ -198,6 +125,7 @@ const [authLoading, setAuthLoading] = useState(true);
     setConfirmPassword('');
   }
 
+  // Registration
   async function handleRegister(e) {
     e.preventDefault();
     setMessage('');
@@ -229,11 +157,14 @@ const [authLoading, setAuthLoading] = useState(true);
       if (error) throw error;
 
       if (data.session) {
-        setMessage('Account created successfully! You are now signed in.');
+        setSession(data.session);
+        setMenu('Dashboard');
+        setMessage('Account created successfully! Welcome to HAMMAR JOREE.');
       } else {
         setMessage(
-          'Registration successful! Please check your email and verify your account.'
+          'Registration successful! Please check your email and confirm your account before logging in.'
         );
+        setMenu('Login');
       }
 
       setFullName('');
@@ -248,33 +179,64 @@ const [authLoading, setAuthLoading] = useState(true);
     }
   }
 
+  // Login
   async function handleLogin(e) {
     e.preventDefault();
     setMessage('');
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password
       });
 
       if (error) throw error;
 
+      setSession(data.session);
+      setMenu('Dashboard');
+      setDashboardSection('Dashboard');
       setMessage('Login successful! Welcome to HAMMAR JOREE.');
+
       setPassword('');
+      setConfirmPassword('');
 
     } catch (error) {
-      setMessage(error.message || 'Login failed.');
+      setMessage(error.message || 'Login failed. Please try again.');
     } finally {
       setLoading(false);
     }
   }
 
+  // Logout
+  async function handleLogout() {
+    setLoading(true);
+    setMessage('');
+
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
+
+      setSession(null);
+      setMenu('Home');
+      setDashboardSection('Dashboard');
+      setMessage('');
+
+    } catch (error) {
+      setMessage(error.message || 'Logout failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Features section
   const featuresSection = (
     <section className="section features">
       <span className="eyebrow">CONNECT · DISCOVER · GROW</span>
+
       <h2>{t.features}</h2>
+
       <div className="feature-grid">
         {features.map(([icon, title, detail]) => (
           <article className="feature-card" key={title}>
@@ -287,11 +249,26 @@ const [authLoading, setAuthLoading] = useState(true);
     </section>
   );
 
+  // Show a loading message while checking authentication
+  if (authLoading) {
+    return (
+      <div className="app">
+        <main className="notice">
+          <p>Checking your account. Please wait...</p>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
+
+      {/* Header */}
       <header className="topbar">
+
         <a className="brand" href="#home">
           <span className="brand-icon">♥</span>
+
           <span>
             HAMMAR JOREE
             <small>हमार जोड़ी</small>
@@ -301,114 +278,130 @@ const [authLoading, setAuthLoading] = useState(true);
         <select
           value={language}
           onChange={e => setLanguage(e.target.value)}
+          aria-label="Select language"
         >
           <option>English</option>
           <option>Hindi</option>
           <option>Bhojpuri</option>
         </select>
 
-        <button className="login" onClick={() => openPanel('Login')}>
-          {t.login}
-        </button>
+        {session ? (
+          <button
+            className="login"
+            onClick={() => openPanel('Dashboard')}
+          >
+            Dashboard
+          </button>
+        ) : (
+          <button
+            className="login"
+            onClick={() => openPanel('Login')}
+          >
+            {t.login}
+          </button>
+        )}
+
       </header>
 
+      {/* Navigation */}
       <nav className="navigation">
-        {['Home', 'Community', 'About'].map(item => (
-          <a key={item} href={'#' + item.toLowerCase()}>
-            {item}
-          </a>
-        ))}
+        <a href="#home" onClick={() => openPanel('Home')}>Home</a>
+        <a href="#community" onClick={() => openPanel('Home')}>Community</a>
+        <a href="#about" onClick={() => openPanel('Home')}>About</a>
       </nav>
 
       <main>
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <span className="eyebrow">BIHARI COMMUNITY PLATFORM</span>
-            <h1>{t.heading}</h1>
-            <p>{t.intro}</p>
 
-            <button
-              className="primary"
-              onClick={() => openPanel('Register')}
-            >
-              {t.join} →
-            </button>
+        {/* Home page */}
+        {menu === 'Home' && (
+          <>
+            <section className="hero" id="home">
 
-            <p className="trust">
-              A place for community, friendship and meaningful relationships.
-            </p>
-          </div>
+              <div className="hero-content">
 
-          <div className="hero-symbol">
-            <span>♥</span>
-            <strong>हमार जोड़ी</strong>
-            <small>संग-साथ के नया सफर</small>
-          </div>
-        </section>
+                <span className="eyebrow">
+                  BIHARI COMMUNITY PLATFORM
+                </span>
 
-        <section className="section" id="community">
-          <span className="eyebrow">OUR ROOTS · OUR CONNECTIONS</span>
-          <h2>{t.community}</h2>
-          <p>
-            Celebrating the diversity, traditions and culture of Bihari society.
-          </p>
+                <h1>{t.heading}</h1>
 
-          <div className="community-tags">
-            {[
-              'Kanaujiya',
-              'Mogahiya',
-              'Belauver',
-              'Rajak',
-              'Other Bihari Communities'
-            ].map(x => (
-              <span key={x}>{x}</span>
-            ))}
-          </div>
-        </section>
+                <p>{t.intro}</p>
 
-        {featuresSection}
+                {!session && (
+                  <button
+                    className="primary"
+                    onClick={() => openPanel('Register')}
+                  >
+                    {t.join} →
+                  </button>
+                )}
 
-        <section className="about" id="about">
-          <h2>{t.about}</h2>
-          <p>
-            HAMMAR JOREE is being developed as a Bihari community and life
-            partner platform, founded by Moon Das.
-          </p>
-          <p>
-            Our goal is to encourage respectful connections while celebrating
-            shared culture and community.
-          </p>
-        </section>
+                <p className="trust">
+                  A place for community, friendship and meaningful relationships.
+                </p>
 
-        {menu === 'Dashboard' && session ? (
-  <div className="notice auth-panel">
-    <h2>Welcome to Hammar Joree!</h2>
-    <p>Welcome, {session.user.email}</p>
-    <h3>Member Dashboard</h3>
+              </div>
 
-    <button onClick={() => openPanel('My Profile')}>
-      My Profile
-    </button>
+              <div className="hero-symbol">
+                <span>♥</span>
+                <strong>हमार जोड़ी</strong>
+                <small>संग-साथ के नया सफर</small>
+              </div>
 
-    <button onClick={() => openPanel('Find a Life Partner')}>
-      Find a Life Partner
-    </button>
+            </section>
 
-    <button onClick={() => openPanel('Community')}>
-      Community Members
-    </button>
+            {/* Community */}
+            <section className="section" id="community">
 
-    <button
-      onClick={async () => {
-        const { error } = await supabase.auth.signOut();
-        if (error) setMessage(error.message);
-      }}
-    >
-      Logout
-    </button>
-  </div>
-) : menu !== 'Home' && (
+              <span className="eyebrow">
+                OUR ROOTS · OUR CONNECTIONS
+              </span>
+
+              <h2>{t.community}</h2>
+
+              <p>
+                Celebrating the diversity, traditions and culture of Bihari society.
+              </p>
+
+              <div className="community-tags">
+                {[
+                  'Kanaujiya',
+                  'Mogahiya',
+                  'Belauver',
+                  'Rajak',
+                  'Other Bihari Communities'
+                ].map(x => (
+                  <span key={x}>{x}</span>
+                ))}
+              </div>
+
+            </section>
+
+            {featuresSection}
+
+            {/* About */}
+            <section className="about" id="about">
+
+              <h2>{t.about}</h2>
+
+              <p>
+                HAMMAR JOREE is being developed as a Bihari community and life
+                partner platform, founded by Moon Das.
+              </p>
+
+              <p>
+                Our goal is to encourage respectful connections while celebrating
+                shared culture and community.
+              </p>
+
+            </section>
+          </>
+        )}
+
+        {/* Registration and Login */}
+        {(menu === 'Register' || menu === 'Login') && !session && (
           <div className="notice auth-panel">
+
             <button
               type="button"
               className="close-notice"
@@ -434,6 +427,7 @@ const [authLoading, setAuthLoading] = useState(true);
               onSubmit={menu === 'Register' ? handleRegister : handleLogin}
               className="auth-form"
             >
+
               {menu === 'Register' && (
                 <input
                   type="text"
@@ -460,7 +454,9 @@ const [authLoading, setAuthLoading] = useState(true);
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 autoComplete={
-                  menu === 'Register' ? 'new-password' : 'current-password'
+                  menu === 'Register'
+                    ? 'new-password'
+                    : 'current-password'
                 }
                 minLength={8}
                 required
@@ -488,6 +484,7 @@ const [authLoading, setAuthLoading] = useState(true);
                     ? 'Create Your Account'
                     : 'Login'}
               </button>
+
             </form>
 
             {message && (
@@ -501,25 +498,163 @@ const [authLoading, setAuthLoading] = useState(true);
                 ? 'Already have an account?'
                 : 'New to HAMMAR JOREE?'}
               {' '}
+
               <button
                 type="button"
                 className="auth-switch"
-                onClick={() => openPanel(
-                  menu === 'Register' ? 'Login' : 'Register'
-                )}
+                onClick={() =>
+                  openPanel(
+                    menu === 'Register' ? 'Login' : 'Register'
+                  )
+                }
               >
-                {menu === 'Register' ? 'Login' : 'Create Your Account'}
+                {menu === 'Register'
+                  ? 'Login'
+                  : 'Create Your Account'}
               </button>
             </p>
+
           </div>
         )}
+
+        {/* Member Dashboard */}
+        {menu === 'Dashboard' && session && (
+          <section className="notice auth-panel">
+
+            <span className="eyebrow">
+              MEMBER AREA
+            </span>
+
+            <h2>Welcome to Hammar Joree!</h2>
+
+            <p>
+              Welcome, {session.user.user_metadata?.full_name || session.user.email}
+            </p>
+
+            <h3>Member Dashboard</h3>
+
+            <div className="dashboard-menu">
+
+              <button
+                type="button"
+                onClick={() => setDashboardSection('Dashboard')}
+              >
+                🏠 Dashboard
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDashboardSection('My Profile')}
+              >
+                👤 My Profile
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDashboardSection('Find a Life Partner')}
+              >
+                ❤️ Find a Life Partner
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDashboardSection('Community Members')}
+              >
+                🤝 Community Members
+              </button>
+
+            </div>
+
+            <div className="dashboard-content">
+
+              {dashboardSection === 'Dashboard' && (
+                <>
+                  <h3>Welcome to your Member Dashboard</h3>
+                  <p>
+                    Your Hammar Joree account is active.
+                    Explore your community and manage your membership.
+                  </p>
+                </>
+              )}
+
+              {dashboardSection === 'My Profile' && (
+                <>
+                  <h3>My Profile</h3>
+                  <p>
+                    Your profile management section is ready for the next development phase.
+                  </p>
+                  <p>Email: {session.user.email}</p>
+                </>
+              )}
+
+              {dashboardSection === 'Find a Life Partner' && (
+                <>
+                  <h3>Find a Life Partner</h3>
+                  <p>
+                    Discover compatible members. Member search will be
+                    available after its development and database integration.
+                  </p>
+                </>
+              )}
+
+              {dashboardSection === 'Community Members' && (
+                <>
+                  <h3>Community Members</h3>
+                  <p>
+                    Community member discovery will be available in a future development phase.
+                  </p>
+                </>
+              )}
+
+            </div>
+
+            <button
+              type="button"
+              className="login"
+              onClick={handleLogout}
+              disabled={loading}
+            >
+              {loading ? 'Please wait...' : 'Logout'}
+            </button>
+
+            {message && (
+              <p className="auth-message" role="status">
+                {message}
+              </p>
+            )}
+
+          </section>
+        )}
+
+        {/* Fallback if session is missing */}
+        {menu === 'Dashboard' && !session && (
+          <div className="notice auth-panel">
+            <h2>Please Login</h2>
+            <p>Your session is not active. Please log in again.</p>
+            <button
+              className="primary"
+              onClick={() => openPanel('Login')}
+            >
+              Login
+            </button>
+          </div>
+        )}
+
       </main>
 
+      {/* Footer */}
       <footer>
+
         <strong>HAMMAR JOREE · हमार जोड़ी</strong>
+
         <p>Community & Life Partner Platform</p>
-        <small>© 2026 Hammar Joree. All rights reserved.</small>
+
+        <small>
+          © 2026 Hammar Joree. All rights reserved.
+        </small>
+
       </footer>
+
     </div>
   );
 }
