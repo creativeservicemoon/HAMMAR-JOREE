@@ -43,8 +43,7 @@ useEffect(() => {
 
     setAuthLoading(false);
   });
-
-  // Listen for login and logout changes
+// Listen for login and logout changes
   const {
     data: { subscription }
   } = supabase.auth.onAuthStateChange((event, newSession) => {
@@ -64,8 +63,7 @@ useEffect(() => {
     subscription.unsubscribe();
   };
 }, []);
-
-  const {
+const {
     data: { subscription }
   } = supabase.auth.onAuthStateChange((event, newSession) => {
     if (!mounted) return;
@@ -104,9 +102,8 @@ useEffect(() => {
     subscription.unsubscribe();
   };
 }, []);
-    
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+const [session, setSession] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
@@ -152,7 +149,6 @@ useEffect(() => {
       subscription.unsubscribe();
     };
   }, []);
-  
   // YOUR EXISTING TRANSLATIONS START HERE
   const copy = {
     English: {
