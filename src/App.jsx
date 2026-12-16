@@ -61,8 +61,6 @@ export default function App() {
   // YOUR EXISTING TRANSLATIONS START HERE
   
   // Language and navigation
-  const [language, setLanguage] = useState('English');
-  const [menu, setMenu] = useState('Home');
   const [dashboardSection, setDashboardSection] = useState('Dashboard');
 
   // Registration and login
