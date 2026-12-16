@@ -322,7 +322,12 @@ export default function App() {
       <header className="topbar">
 
         <a className="brand" href="#home">
-          <span className="brand-icon">♥</span>
+  <img
+    src="/hammar-joree-logo.png"
+    alt="Hammar Joree Logo"
+    className="brand-logo"
+  />
+</a>
 
           <span>
             HAMMAR JOREE
