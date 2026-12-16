@@ -2,7 +2,64 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
+
 export default function App() {
+  const [language, setLanguage] = useState('English');
+  const [menu, setMenu] = useState('Home');
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+
+    async function checkSession() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (!mounted) return;
+
+      if (!error) {
+        setSession(data.session);
+
+        if (data.session?.user) {
+          setMenu('Dashboard');
+        }
+      }
+
+      setAuthLoading(false);
+    }
+
+    checkSession();
+
+    const {
+      data: { subscription }
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (!mounted) return;
+
+      setSession(newSession);
+
+      if (event === 'SIGNED_IN' && newSession?.user) {
+        setMenu('Dashboard');
+      } else if (event === 'SIGNED_OUT') {
+        setMenu('Home');
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // YOUR EXISTING TRANSLATIONS START HERE
+  
   // Language and navigation
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
