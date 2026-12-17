@@ -62,20 +62,6 @@ const [authLoading, setAuthLoading] = useState(true);
   // Language and navigation
   const [dashboardSection, setDashboardSection] = useState('Dashboard');
 
-  // Registration and login
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-
-  // Messages and loading
-  const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  // Supabase authentication
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
-
   // Check existing session and listen for authentication changes
   useEffect(() => {
     let mounted = true;
