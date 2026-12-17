@@ -266,19 +266,17 @@ export default function App() {
       {/* Header */}
       <header className="topbar">
 
-        <a className="brand" href="#home">
+        <a className="brand" href="#home" onClick={() => openPanel('Home')}>
   <img
     src="/hammar-joree-logo.png"
     alt="Hammar Joree Logo"
     className="brand-logo"
   />
+  <span>
+    HAMMAR JOREE
+    <small>हमार जोड़ी</small>
+  </span>
 </a>
-
-          <span>
-            HAMMAR JOREE
-            <small>हमार जोड़ी</small>
-          </span>
-        </a>
 
         <select
           value={language}
