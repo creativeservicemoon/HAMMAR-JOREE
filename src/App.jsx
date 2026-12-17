@@ -8,15 +8,14 @@ export default function App() {
   const [menu, setMenu] = useState('Home');
 
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false);
+const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
+const [confirmPassword, setConfirmPassword] = useState('');
+const [message, setMessage] = useState('');
+const [loading, setLoading] = useState(false);
 
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
-
+const [session, setSession] = useState(null);
+const [authLoading, setAuthLoading] = useState(true);
   useEffect(() => {
     let mounted = true;
 
