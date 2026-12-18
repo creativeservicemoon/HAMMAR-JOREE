@@ -21,7 +21,25 @@ export default function App() {
 
   // Dashboard navigation
   const [dashboardSection, setDashboardSection] = useState('Dashboard');
+  const [profile, setProfile] = useState({
+  full_name: '',
+  date_of_birth: '',
+  gender: '',
+  community: '',
+  sub_community: '',
+  district: '',
+  state: '',
+  country: 'India',
+  education: '',
+  occupation: '',
+  marital_status: '',
+  bio: '',
+  partner_preferences: ''
+});
 
+const [profileLoading, setProfileLoading] = useState(false);
+const [profileSaving, setProfileSaving] = useState(false);
+  
   // Check session and listen for authentication changes
   useEffect(() => {
     let mounted = true;
@@ -72,6 +90,42 @@ export default function App() {
     };
   }, []);
 
+useEffect(() => {
+  let active = true;
+
+  async function loadProfile() {
+    if (!session?.user?.id) return;
+
+    setProfileLoading(true);
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (!active) return;
+
+    if (error) {
+      console.error('Profile loading error:', error);
+      setMessage('Unable to load your profile.');
+    } else if (data) {
+      setProfile(prev => ({
+        ...prev,
+        ...data
+      }));
+    }
+
+    setProfileLoading(false);
+  }
+
+  loadProfile();
+
+  return () => {
+    active = false;
+  };
+}, [session]);
+          
   // Website translations
   const copy = {
     English: {
@@ -230,6 +284,36 @@ export default function App() {
     }
   }
 
+ async function handleSaveProfile(e) {
+  e.preventDefault();
+
+  if (!session?.user?.id) {
+    setMessage('Please login first.');
+    return;
+  }
+
+  setProfileSaving(true);
+  setMessage('');
+
+  const { error } = await supabase
+    .from('profiles')
+    .upsert({
+      id: session.user.id,
+      email: session.user.email,
+      ...profile
+    }, {
+      onConflict: 'id'
+    });
+
+  if (error) {
+    setMessage('Profile save failed: ' + error.message);
+  } else {
+    setMessage('Your profile has been saved successfully!');
+  }
+
+  setProfileSaving(false);
+}
+  
   // Features section
   const featuresSection = (
     <section className="section features">
@@ -549,9 +633,86 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setDashboardSection('My Profile')}
-              >
+                onClick={() => 
                 👤 My Profile
+{dashboardSection === 'My Profile' && (
+  <>
+    <h3>My Profile</h3>
+
+    {profileLoading ? (
+      <p>Loading your profile...</p>
+    ) : (
+      <form className="auth-form" onSubmit={handleSaveProfile}>
+
+        <p>Email: {session.user.email}</p>
+
+        {[
+          ['full_name', 'Full Name'],
+          ['date_of_birth', 'Date of Birth'],
+          ['gender', 'Gender'],
+          ['community', 'Community'],
+          ['sub_community', 'Sub-community'],
+          ['district', 'District'],
+          ['state', 'State'],
+          ['country', 'Country'],
+          ['education', 'Education'],
+          ['occupation', 'Occupation'],
+          ['marital_status', 'Marital Status']
+        ].map(([field, label]) => (
+          <label key={field}>
+            {label}
+            <input
+              type={field === 'date_of_birth' ? 'date' : 'text'}
+              value={profile[field] || ''}
+              onChange={e =>
+                setProfile(prev => ({
+                  ...prev,
+                  [field]: e.target.value
+                }))
+              }
+            />
+          </label>
+        ))}
+
+        <label>
+          About Me
+          <textarea
+            value={profile.bio || ''}
+            onChange={e =>
+              setProfile(prev => ({
+                ...prev,
+                bio: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Partner Preferences
+          <textarea
+            value={profile.partner_preferences || ''}
+            onChange={e =>
+              setProfile(prev => ({
+                ...prev,
+                partner_preferences: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <button
+          type="submit"
+          className="primary"
+          disabled={profileSaving}
+        >
+          {profileSaving ? 'Saving...' : 'Save Profile'}
+        </button>
+
+      </form>
+    )}
+  </>
+)}
+
               </button>
 
               <button
