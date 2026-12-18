@@ -2,19 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
+
 export default function App() {
-  // Language and navigation
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
-  const [dashboardSection, setDashboardSection] = useState('Dashboard');
 
   // Registration and login
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-
-  // Messages and loading
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -22,11 +19,14 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  // Check existing session and listen for authentication changes
+  // Dashboard navigation
+  const [dashboardSection, setDashboardSection] = useState('Dashboard');
+
+  // Check session and listen for authentication changes
   useEffect(() => {
     let mounted = true;
 
-    const checkSession = async () => {
+    async function checkSession() {
       const { data, error } = await supabase.auth.getSession();
 
       if (!mounted) return;
@@ -42,7 +42,9 @@ export default function App() {
       }
 
       setAuthLoading(false);
-    };
+    }
+
+    checkSession();
 
     const {
       data: { subscription }
@@ -63,8 +65,6 @@ export default function App() {
         setMessage('');
       }
     });
-
-    checkSession();
 
     return () => {
       mounted = false;
@@ -267,7 +267,12 @@ export default function App() {
       <header className="topbar">
 
         <a className="brand" href="#home">
-          <span className="brand-icon">♥</span>
+  <img
+    src="/hammar-joree-logo.png"
+    alt="Hammar Joree Logo"
+    className="brand-logo"
+  />
+</a>
 
           <span>
             HAMMAR JOREE
@@ -658,5 +663,3 @@ export default function App() {
     </div>
   );
 }
-
-     
