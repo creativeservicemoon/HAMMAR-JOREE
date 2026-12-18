@@ -87,6 +87,7 @@ export default function App() {
   // Supabase authentication
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  
   // Member Profile
 const [profile, setProfile] = useState({
   full_name: '',
