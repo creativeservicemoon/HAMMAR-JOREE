@@ -2,10 +2,52 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
-
 export default function App() {
   const [language, setLanguage] = useState('English');
-  const [menu, setMenu] = useState('Home');
+  partner_preferences: ''
+});
+
+const [profileLoading, setProfileLoading] = useState(false);
+const [profileSaving, setProfileSaving] = useState(false);
+
+// Load member profile from Supabase
+useEffect(() => {
+  let active = true;
+
+  const loadProfile = async () => {
+    if (!session?.user?.id) {
+      setProfileLoading(false);
+      return;
+    }
+
+    setProfileLoading(true);
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (!active) return;
+
+    if (error) {
+      console.error('Profile loading error:', error);
+    } else if (data) {
+      setProfile(prev => ({
+        ...prev,
+        ...data
+      }));
+    }
+
+    setProfileLoading(false);
+  };
+
+  loadProfile();
+
+  return () => {
+    active = false;
+  };
+}, [session]);
 
   // Registration and login
   const [fullName, setFullName] = useState('');
