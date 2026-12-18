@@ -4,50 +4,77 @@ import './style.css';
 
 export default function App() {
   const [language, setLanguage] = useState('English');
-  partner_preferences: ''
-});
+  const [menu, setMenu] = useState('Home');
 
-const [profileLoading, setProfileLoading] = useState(false);
-const [profileSaving, setProfileSaving] = useState(false);
+  // Registration and login
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
-// Load member profile from Supabase
-useEffect(() => {
-  let active = true;
+  // Supabase authentication
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
-  const loadProfile = async () => {
-    if (!session?.user?.id) {
+  // Member Profile
+  const [profile, setProfile] = useState({
+    full_name: '',
+    date_of_birth: '',
+    gender: '',
+    community: '',
+    sub_community: '',
+    district: '',
+    state: '',
+    country: 'India',
+    education: '',
+    occupation: '',
+    marital_status: '',
+    bio: '',
+    partner_preferences: ''
+  });
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileSaving, setProfileSaving] = useState(false);
+
+  // Dashboard navigation
+  const [dashboardSection, setDashboardSection] = useState('Dashboard');
+
+  // Load member profile from Supabase
+  useEffect(() => {
+    let active = true;
+
+    const loadProfile = async () => {
+      if (!session?.user?.id) {
+        setProfileLoading(false);
+        return;
+      }
+
+      setProfileLoading(true);
+
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      if (!active) return;
+
+      if (error) {
+        console.error('Profile loading error:', error);
+      } else if (data) {
+        setProfile(prev => ({ ...prev, ...data }));
+      }
+
       setProfileLoading(false);
-      return;
-    }
+    };
 
-    setProfileLoading(true);
+    loadProfile();
 
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', session.user.id)
-      .maybeSingle();
-
-    if (!active) return;
-
-    if (error) {
-      console.error('Profile loading error:', error);
-    } else if (data) {
-      setProfile(prev => ({
-        ...prev,
-        ...data
-      }));
-    }
-
-    setProfileLoading(false);
-  };
-
-  loadProfile();
-
-  return () => {
-    active = false;
-  };
-}, [session]);
+    return () => {
+      active = false;
+    };
+  }, [session?.user?.id]);
 
   // Registration and login
   const [fullName, setFullName] = useState('');
