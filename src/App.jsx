@@ -301,22 +301,113 @@ const [profileSaving, setProfileSaving] = useState(false);
     setLoading(true);
     setMessage('');
 
-    try {
-      const { error } = await supabase.auth.signOut();
-
-      if (error) throw error;
-
-      setSession(null);
-      setMenu('Home');
-      setDashboardSection('Dashboard');
-      setMessage('');
-
-    } catch (error) {
-      setMessage(error.message || 'Logout failed.');
-    } finally {
-      setLoading(false);
-    }
+      // Profile field change
+  function handleProfileChange(e) {
+    const { name, value } = e.target;
+    setProfile(prev => ({ ...prev, [name]: value }));
   }
+
+  // Save profile
+  async function handleSaveProfile(e) {
+    e.preventDefault();
+    if (!session?.user?.id) return;
+
+    setProfileSaving(true);
+    setMessage('');
+
+    const payload = {
+      id: session.user.id,
+      full_name: profile.full_name,
+      date_of_birth: profile.date_of_birth || null,
+      gender: profile.gender,
+      community: profile.community,
+      sub_community: profile.sub_community,
+      district: profile.district,
+      state: profile.state,
+      country: profile.country,
+      education: profile.education,
+      occupation: profile.occupation,
+      marital_status: profile.marital_status,
+      bio: profile.bio,
+      partner_preferences: profile.partner_preferences,
+      updated_at: new Date().toISOString()
+    };
+
+    const { error } = await supabase.from('profiles').upsert(payload);
+
+    setMessage(error ? error.message : 'Profile saved successfully!');
+    setProfileSaving(false);
+  }
+
+    {dashboardSection === 'My Profile' && (
+  <>
+    <h3>My Profile</h3>
+
+    {profileLoading ? (
+      <p>Loading your profile...</p>
+    ) : (
+      <form className="auth-form" onSubmit={handleSaveProfile}>
+        <input name="full_name" placeholder="Full Name"
+          value={profile.full_name || ''} onChange={handleProfileChange} required />
+
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth"
+          value={profile.date_of_birth || ''} onChange={handleProfileChange} required />
+
+        <select name="gender" value={profile.gender || ''}
+          onChange={handleProfileChange} required>
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <select name="community" value={profile.community || ''}
+          onChange={handleProfileChange}>
+          <option value="">Community</option>
+          <option>Kanaujiya</option>
+          <option>Mogahiya</option>
+          <option>Belauver</option>
+          <option>Rajak</option>
+          <option>Other Bihari Community</option>
+        </select>
+
+        <input name="sub_community" placeholder="Sub-community (optional)"
+          value={profile.sub_community || ''} onChange={handleProfileChange} />
+        <input name="district" placeholder="District"
+          value={profile.district || ''} onChange={handleProfileChange} />
+        <input name="state" placeholder="State"
+          value={profile.state || ''} onChange={handleProfileChange} />
+        <input name="country" placeholder="Country"
+          value={profile.country || ''} onChange={handleProfileChange} />
+        <input name="education" placeholder="Education"
+          value={profile.education || ''} onChange={handleProfileChange} />
+        <input name="occupation" placeholder="Occupation"
+          value={profile.occupation || ''} onChange={handleProfileChange} />
+
+        <select name="marital_status" value={profile.marital_status || ''}
+          onChange={handleProfileChange}>
+          <option value="">Marital Status</option>
+          <option>Never Married</option>
+          <option>Divorced</option>
+          <option>Widowed</option>
+        </select>
+
+        <textarea name="bio" rows="4" placeholder="About me"
+          value={profile.bio || ''} onChange={handleProfileChange} />
+        <textarea name="partner_preferences" rows="4"
+          placeholder="What I am looking for in a partner"
+          value={profile.partner_preferences || ''} onChange={handleProfileChange} />
+
+        <button type="submit" className="primary" disabled={profileSaving}>
+          {profileSaving ? 'Saving...' : 'Save Profile'}
+        </button>
+      </form>
+    )}
+
+    <p>Email: {session.user.email}</p>
+  </>
+)}
 
   // Features section
   const featuresSection = (
