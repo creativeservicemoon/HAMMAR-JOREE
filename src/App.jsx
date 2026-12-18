@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from './supabase';
 import './style.css';
 
-export default function App() {
+
+  export default function App(); {
   const [language, setLanguage] = useState('English');
   const [menu, setMenu] = useState('Home');
-
+ 
   // Registration and login
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -14,7 +15,7 @@ export default function App() {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Supabase authentication
+// Supabase authentication
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
