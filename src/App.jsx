@@ -356,8 +356,11 @@ useEffect(() => {
     alt="Hammar Joree Logo"
     className="brand-logo"
   />
-</a>
-
+  <span>
+    HAMMAR JOREE
+    <small>हमार जोड़ी</small>
+  </span>
+        </a>
           <span>
             HAMMAR JOREE
             <small>हमार जोड़ी</small>
