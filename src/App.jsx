@@ -290,12 +290,14 @@ const [profileSaving, setProfileSaving] = useState(false);
       setPassword('');
       setConfirmPassword('');
 
-    } catch (error) {
-      setMessage(error.message || 'Login failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  }
+    } else if (data) {
+  setProfile(prev => ({ ...prev, ...data }));
+} else {
+  setProfile(prev => ({
+    ...prev,
+    full_name: session.user.user_metadata?.full_name || ''
+  }));
+}
 
   // Logout
   async function handleLogout() {
