@@ -18,6 +18,25 @@ export default function App() {
   // Supabase authentication
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  // Member Profile
+const [profile, setProfile] = useState({
+  full_name: '',
+  date_of_birth: '',
+  gender: '',
+  community: '',
+  sub_community: '',
+  district: '',
+  state: '',
+  country: 'India',
+  education: '',
+  occupation: '',
+  marital_status: '',
+  bio: '',
+  partner_preferences: ''
+});
+
+const [profileLoading, setProfileLoading] = useState(false);
+const [profileSaving, setProfileSaving] = useState(false);
 
   // Dashboard navigation
   const [dashboardSection, setDashboardSection] = useState('Dashboard');
