@@ -733,35 +733,49 @@ useEffect(() => {
 
             <div className="dashboard-content">
 
-              {dashboardSection === 'Dashboard' && (
-                <>
-                  <h3>Welcome to your Member Dashboard</h3>
-                  <p>
-                    Your Hammar Joree account is active.
-                    Explore your community and manage your membership.
-                  </p>
-                </>
-              )}
+              
+{dashboardSection === 'Dashboard' && (
+  <>
+    <h3>Welcome to your Member Dashboard</h3>
+    <p>
+      Your Hammar Joree account is active.
+      Explore your community and manage your membership.
+    </p>
+  </>
+)}
 
-              {dashboardSection === 'My Profile' && (
-                <>
-                  <h3>My Profile</h3>
-                  <p>
-                    Your profile management section is ready for the next development phase.
-                  </p>
-                  <p>Email: {session.user.email}</p>
-                </>
-              )}
+{dashboardSection === 'My Profile' && (
+  <>
+    <h3>My Profile</h3>
 
-              {dashboardSection === 'Find a Life Partner' && (
-                <>
-                  <h3>Find a Life Partner</h3>
-                  <p>
-                    Discover compatible members. Member search will be
-                    available after its development and database integration.
-                  </p>
-                </>
-              )}
+    {profileLoading ? (
+      <p>Loading your profile...</p>
+    ) : (
+      <form
+        className="auth-form"
+        onSubmit={handleSaveProfile}
+      >
+        <p>Email: {session.user.email}</p>
+
+        {/* Add your existing profile input fields here */}
+
+        <button type="submit" disabled={loading}>
+          {loading ? 'Saving...' : 'Save Profile'}
+        </button>
+      </form>
+    )}
+  </>
+)}
+
+{dashboardSection === 'Find a Life Partner' && (
+  <>
+    <h3>Find a Life Partner</h3>
+    <p>
+      Discover compatible members. Member search will be
+      available after its development and database integration.
+    </p>
+  </>
+)}
 
               {dashboardSection === 'Community Members' && (
                 <>
