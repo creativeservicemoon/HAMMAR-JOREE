@@ -347,25 +347,22 @@ useEffect(() => {
   return (
     <div className="app">
 
-      {/* Header */}
-      <header className="topbar">
+        {/* Header */}
+<header className="topbar">
 
-        <a className="brand" href="#home">
-  <img
-    src="/hammar-joree-logo.png"
-    alt="Hammar Joree Logo"
-    className="brand-logo"
-  />
-  <span>
-    HAMMAR JOREE
-    <small>हमार जोड़ी</small>
-  </span>
-        </a>
-          <span>
-            HAMMAR JOREE
-            <small>हमार जोड़ी</small>
-          </span>
-        </a>
+  <a className="brand" href="#home">
+    <img
+      src="/hammar-joree-logo.png"
+      alt="Hammar Joree Logo"
+      className="brand-logo"
+    />
+
+    <span>
+      HAMMAR JOREE
+      <small>हमार जोड़ी</small>
+    </span>
+  </a>
+</header>
 
         <select
           value={language}
