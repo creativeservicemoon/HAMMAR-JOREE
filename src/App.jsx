@@ -755,7 +755,7 @@ useEffect(() => {
       >
         <p>Email: {session.user.email}</p>
 
-
+        
 {/* Member Dashboard */}
 {menu === 'Dashboard' && session && (
   <section className="notice auth-panel">
