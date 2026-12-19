@@ -712,12 +712,9 @@ useEffect(() => {
       </form>
     )}
   </>
-)}
-
-              </button>
 
               <button
-                type="button"
+                "type"="button"
                 onClick={() => setDashboardSection('Find a Life Partner')}
               >
                 ❤️ Find a Life Partner
