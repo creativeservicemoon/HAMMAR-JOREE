@@ -631,16 +631,18 @@ useEffect(() => {
               </button>
 
               <button
-                type="button"
-                onClick={() => 
-                👤 My Profile
-{dashboardSection === 'My Profile' && (
-  <>
-    <h3>My Profile</h3>
+  type="button"
+  onClick={() => setDashboardSection('My Profile')}
+>
+  👤 My Profile
+</button>
 
-    {profileLoading ? (
-      <p>Loading your profile...</p>
-    ) : (
+              {dashboardSection === 'My Profile' && (
+  <>
+    <h3>👤 My Profile</h3>
+    <p>Manage your personal profile information here.</p>
+  </>
+)}
       <form className="auth-form" onSubmit={handleSaveProfile}>
 
         <p>Email: {session.user.email}</p>
