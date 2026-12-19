@@ -346,8 +346,8 @@ useEffect(() => {
 
   return (
     <div className="app">
-
-        {/* Header */}
+      
+{/* Header */}
 <header className="topbar">
 
   <a className="brand" href="#home">
@@ -362,35 +362,34 @@ useEffect(() => {
       <small>हमार जोड़ी</small>
     </span>
   </a>
+
+  <select
+    value={language}
+    onChange={e => setLanguage(e.target.value)}
+    aria-label="Select language"
+  >
+    <option>English</option>
+    <option>Hindi</option>
+    <option>Bhojpuri</option>
+  </select>
+
+  {session ? (
+    <button
+      className="login"
+      onClick={() => openPanel('Dashboard')}
+    >
+      Dashboard
+    </button>
+  ) : (
+    <button
+      className="login"
+      onClick={() => openPanel('Login')}
+    >
+      {t.login}
+    </button>
+  )}
+
 </header>
-
-        <select
-          value={language}
-          onChange={e => setLanguage(e.target.value)}
-          aria-label="Select language"
-        >
-          <option>English</option>
-          <option>Hindi</option>
-          <option>Bhojpuri</option>
-        </select>
-
-        {session ? (
-          <button
-            className="login"
-            onClick={() => openPanel('Dashboard')}
-          >
-            Dashboard
-          </button>
-        ) : (
-          <button
-            className="login"
-            onClick={() => openPanel('Login')}
-          >
-            {t.login}
-          </button>
-        )}
-
-      </header>
 
       {/* Navigation */}
       <nav className="navigation">
@@ -757,54 +756,205 @@ useEffect(() => {
       >
         <p>Email: {session.user.email}</p>
 
-        {/* Add your existing profile input fields here */}
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Saving...' : 'Save Profile'}
-        </button>
-      </form>
-    )}
-  </>
-)}
+{/* Member Dashboard */}
+{menu === 'Dashboard' && session && (
+  <section className="notice auth-panel">
 
-{dashboardSection === 'Find a Life Partner' && (
-  <>
-    <h3>Find a Life Partner</h3>
+    <span className="eyebrow">
+      MEMBER AREA
+    </span>
+
+    <h2>Welcome to Hammar Joree!</h2>
+
     <p>
-      Discover compatible members. Member search will be
-      available after its development and database integration.
+      Welcome, {session.user.user_metadata?.full_name || session.user.email}
     </p>
-  </>
-)}
 
-              {dashboardSection === 'Community Members' && (
-                <>
-                  <h3>Community Members</h3>
-                  <p>
-                    Community member discovery will be available in a future development phase.
-                  </p>
-                </>
-              )}
+    <h3>Member Dashboard</h3>
 
-            </div>
+    {/* Dashboard Navigation */}
+    <div className="dashboard-menu">
 
-            <button
-              type="button"
-              className="login"
-              onClick={handleLogout}
-              disabled={loading}
+      <button
+        type="button"
+        onClick={() => setDashboardSection('Dashboard')}
+      >
+        🏠 Dashboard
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setDashboardSection('My Profile')}
+      >
+        👤 My Profile
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setDashboardSection('Find a Life Partner')}
+      >
+        ❤️ Find a Life Partner
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setDashboardSection('Community Members')}
+      >
+        🤝 Community Members
+      </button>
+
+    </div>
+
+    {/* Dashboard Content */}
+    <div className="dashboard-content">
+
+      {dashboardSection === 'Dashboard' && (
+        <>
+          <h3>Welcome to your Member Dashboard</h3>
+
+          <p>
+            Your Hammar Joree account is active.
+            Explore your community and manage your membership.
+          </p>
+        </>
+      )}
+
+      {/* My Profile */}
+      {dashboardSection === 'My Profile' && (
+        <>
+          <h3>My Profile</h3>
+
+          {profileLoading ? (
+            <p>Loading your profile...</p>
+          ) : (
+            <form
+              className="auth-form"
+              onSubmit={handleSaveProfile}
             >
-              {loading ? 'Please wait...' : 'Logout'}
-            </button>
 
-            {message && (
-              <p className="auth-message" role="status">
-                {message}
-              </p>
-            )}
+              <p>Email: {session.user.email}</p>
 
-          </section>
-        )}
+              {[
+                ['full_name', 'Full Name'],
+                ['date_of_birth', 'Date of Birth'],
+                ['gender', 'Gender'],
+                ['community', 'Community'],
+                ['sub_community', 'Sub-community'],
+                ['district', 'District'],
+                ['state', 'State'],
+                ['country', 'Country'],
+                ['education', 'Education'],
+                ['occupation', 'Occupation'],
+                ['marital_status', 'Marital Status']
+              ].map(([field, label]) => (
+                <label key={field}>
+                  {label}
+
+                  <input
+                    type={
+                      field === 'date_of_birth'
+                        ? 'date'
+                        : 'text'
+                    }
+                    value={profile[field] || ''}
+                    onChange={e =>
+                      setProfile(prev => ({
+                        ...prev,
+                        [field]: e.target.value
+                      }))
+                    }
+                  />
+                </label>
+              ))}
+
+              <label>
+                About Me
+
+                <textarea
+                  value={profile.bio || ''}
+                  onChange={e =>
+                    setProfile(prev => ({
+                      ...prev,
+                      bio: e.target.value
+                    }))
+                  }
+                />
+              </label>
+
+              <label>
+                Partner Preferences
+
+                <textarea
+                  value={profile.partner_preferences || ''}
+                  onChange={e =>
+                    setProfile(prev => ({
+                      ...prev,
+                      partner_preferences: e.target.value
+                    }))
+                  }
+                />
+              </label>
+
+              <button
+                type="submit"
+                className="primary"
+                disabled={profileSaving}
+              >
+                {profileSaving
+                  ? 'Saving...'
+                  : 'Save Profile'}
+              </button>
+
+            </form>
+          )}
+        </>
+      )}
+
+      {/* Find a Life Partner */}
+      {dashboardSection === 'Find a Life Partner' && (
+        <>
+          <h3>Find a Life Partner</h3>
+
+          <p>
+            Discover compatible members. Member search will be
+            available after its development and database integration.
+          </p>
+        </>
+      )}
+
+      {/* Community Members */}
+      {dashboardSection === 'Community Members' && (
+        <>
+          <h3>Community Members</h3>
+
+          <p>
+            Community member discovery will be available
+            in a future development phase.
+          </p>
+        </>
+      )}
+
+    </div>
+
+    {/* Logout */}
+    <button
+      type="button"
+      className="login"
+      onClick={handleLogout}
+      disabled={loading}
+    >
+      {loading ? 'Please wait...' : 'Logout'}
+    </button>
+
+    {message && (
+      <p className="auth-message" role="status">
+        {message}
+      </p>
+    )}
+
+  </section>
+)}
 
         {/* Fallback if session is missing */}
         {menu === 'Dashboard' && !session && (
