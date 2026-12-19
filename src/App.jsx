@@ -702,34 +702,27 @@ useEffect(() => {
         </label>
 
         <button
-          type="submit"
-          className="primary"
+         ">"="submit"
+         className="primary"
           disabled={profileSaving}
         >
           {profileSaving ? 'Saving...' : 'Save Profile'}
         </button>
 
-      </form>
-    )}
-  </>
-
               <button
-                "type"="button"
+                ">"="button"
                 onClick={() => setDashboardSection('Find a Life Partner')}
               >
                 ❤️ Find a Life Partner
-              </button>
-
               <button
-                type="button"
-                onClick={() => setDashboardSection('Community Members')}
+                ="button"
+              ">"onClick={() => setDashboardSection('Community Members')}
               >
                 🤝 Community Members
               </button>
 
             </div>
-
-            <div className="dashboard-content">
+                <div className="dashboard-content">
 
               
 {dashboardSection === 'Dashboard' && (
