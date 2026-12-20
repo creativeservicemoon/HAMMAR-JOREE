@@ -739,40 +739,40 @@ useEffect(() => {
     <h3>Member Dashboard</h3>
 
     {/* Dashboard Navigation */}
-    <div className="dashboard-menu">
+    
+<div className="dashboard-menu">
 
-      <button
-        type="button"
-        onClick={() => setDashboardSection('Dashboard')}
-      >
-        🏠 Dashboard
-      </button>
+  <button
+    type="button"
+    onClick={() => setDashboardSection('Dashboard')}
+  >
+    🏠 Dashboard
+  </button>
 
-      <button
-        type="button"
-        onClick={() => setDashboardSection('My Profile')}
-      >
-        👤 My Profile
-      </button>
+  <button
+    type="button"
+    onClick={() => setDashboardSection('My Profile')}
+  >
+    👤 My Profile
+  </button>
 
-      <button
-        type="button"
-        onClick={() => setDashboardSection('Find a Life Partner')}
-      >
-        ❤️ Find a Life Partner
-      </button>
+  <button
+    type="button"
+    onClick={() => setDashboardSection('Find a Life Partner')}
+  >
+    ❤️ Find a Life Partner
+  </button>
 
-      <button
-        type="button"
-        onClick={() => setDashboardSection('Community Members')}
-      >
-        🤝 Community Members
-      </button>
+  <button
+    type="button"
+    onClick={() => setDashboardSection('Community Members')}
+  >
+    🤝 Community Members
+  </button>
 
-    </div>
+</div>
 
-    {/* Dashboard Content */}
-    <div className="dashboard-content">
+<div className="dashboard-content">
 
       {dashboardSection === 'Dashboard' && (
         <>
