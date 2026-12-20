@@ -715,8 +715,8 @@ useEffect(() => {
               >
                 ❤️ Find a Life Partner
               <button
-                ="button"
-              ">"onClick={() => setDashboardSection('Community Members')}
+                type="button"
+              onClick={() => setDashboardSection('Community Members')}
               >
                 🤝 Community Members
               </button>
