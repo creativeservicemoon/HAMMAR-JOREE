@@ -702,7 +702,7 @@ useEffect(() => {
         </label>
 
         <button
-         ">"="submit"
+         type="submit"
          className="primary"
           disabled={profileSaving}
         >
@@ -710,7 +710,7 @@ useEffect(() => {
         </button>
 
               <button
-                ">"="button"
+                type="button"
                 onClick={() => setDashboardSection('Find a Life Partner')}
               >
                 ❤️ Find a Life Partner
@@ -724,38 +724,11 @@ useEffect(() => {
             </div>
                 <div className="dashboard-content">
 
-              
-{dashboardSection === 'Dashboard' && (
-  <>
-    <h3>Welcome to your Member Dashboard</h3>
-    <p>
-      Your Hammar Joree account is active.
-      Explore your community and manage your membership.
-    </p>
-  </>
-)}
-
-{dashboardSection === 'My Profile' && (
-  <>
-    <h3>My Profile</h3>
-
-    {profileLoading ? (
-      <p>Loading your profile...</p>
-    ) : (
-      <form
-        className="auth-form"
-        onSubmit={handleSaveProfile}
-      >
-        <p>Email: {session.user.email}</p>
-
-        
 {/* Member Dashboard */}
 {menu === 'Dashboard' && session && (
   <section className="notice auth-panel">
 
-    <span className="eyebrow">
-      MEMBER AREA
-    </span>
+    <span className="eyebrow">MEMBER AREA</span>
 
     <h2>Welcome to Hammar Joree!</h2>
 
@@ -804,7 +777,6 @@ useEffect(() => {
       {dashboardSection === 'Dashboard' && (
         <>
           <h3>Welcome to your Member Dashboard</h3>
-
           <p>
             Your Hammar Joree account is active.
             Explore your community and manage your membership.
@@ -842,13 +814,8 @@ useEffect(() => {
               ].map(([field, label]) => (
                 <label key={field}>
                   {label}
-
                   <input
-                    type={
-                      field === 'date_of_birth'
-                        ? 'date'
-                        : 'text'
-                    }
+                    type={field === 'date_of_birth' ? 'date' : 'text'}
                     value={profile[field] || ''}
                     onChange={e =>
                       setProfile(prev => ({
@@ -862,7 +829,6 @@ useEffect(() => {
 
               <label>
                 About Me
-
                 <textarea
                   value={profile.bio || ''}
                   onChange={e =>
@@ -876,7 +842,6 @@ useEffect(() => {
 
               <label>
                 Partner Preferences
-
                 <textarea
                   value={profile.partner_preferences || ''}
                   onChange={e =>
@@ -893,9 +858,7 @@ useEffect(() => {
                 className="primary"
                 disabled={profileSaving}
               >
-                {profileSaving
-                  ? 'Saving...'
-                  : 'Save Profile'}
+                {profileSaving ? 'Saving...' : 'Save Profile'}
               </button>
 
             </form>
@@ -907,10 +870,9 @@ useEffect(() => {
       {dashboardSection === 'Find a Life Partner' && (
         <>
           <h3>Find a Life Partner</h3>
-
           <p>
-            Discover compatible members. Member search will be
-            available after its development and database integration.
+            Member search will be available after
+            its development and database integration.
           </p>
         </>
       )}
@@ -919,7 +881,6 @@ useEffect(() => {
       {dashboardSection === 'Community Members' && (
         <>
           <h3>Community Members</h3>
-
           <p>
             Community member discovery will be available
             in a future development phase.
