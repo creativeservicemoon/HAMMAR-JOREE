@@ -352,3 +352,59 @@ footer p, footer small {
   object-fit: contain;
   vertical-align: middle;
 }
+/* Hammar Joree - Member Dashboard */
+
+.dashboard-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.dashboard-menu button {
+  flex: 1 1 180px;
+  padding: 13px 16px;
+  border: 1px solid #d9b7bd;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #701d32;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dashboard-menu button:hover,
+.dashboard-menu button.active {
+  background: #701d32;
+  color: #ffffff;
+}
+
+.dashboard-content {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #eadde0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #333333;
+  min-height: 120px;
+}
+
+.dashboard-content h3 {
+  color: #701d32;
+  margin-bottom: 12px;
+}
+
+.dashboard-content p {
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .dashboard-menu {
+    flex-direction: column;
+  }
+
+  .dashboard-menu button {
+    width: 100%;
+  }
+}
