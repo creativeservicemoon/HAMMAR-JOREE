@@ -652,7 +652,32 @@ useEffect(() => {
   </button>
 
 </div>
+{dashboardSection === 'Dashboard' && (
+  <div className="notice">
+    <h3>Welcome to your Dashboard ❤️</h3>
+    <p>Manage your Hammar Joree account.</p>
+  </div>
+)}
 
+{dashboardSection === 'My Profile' && (
+  <div>
+    {/* Keep your existing My Profile code here */}
+  </div>
+)}
+
+{dashboardSection === 'Find a Life Partner' && (
+  <div className="notice">
+    <h3>❤️ Find a Life Partner</h3>
+    <p>Discover compatible members of the Bihari community.</p>
+  </div>
+)}
+
+{dashboardSection === 'Community Members' && (
+  <div className="notice">
+    <h3>🤝 Community Members</h3>
+    <p>Connect with approved Hammar Joree members.</p>
+  </div>
+)}
 <div className="dashboard-content">
 
       {dashboardSection === 'Dashboard' && (
