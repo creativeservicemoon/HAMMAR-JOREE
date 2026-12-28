@@ -130,7 +130,58 @@ useEffect(() => {
     active = false;
   };
 }, [session]);
-          
+   // Load admin-approved community members
+useEffect(() => {
+  let active = true;
+
+  async function loadCommunityMembers() {
+    if (
+      dashboardSection !== 'Community Members' ||
+      !session?.user?.id
+    ) {
+      return;
+    }
+
+    setCommunityLoading(true);
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .select(`
+        id,
+        full_name,
+        gender,
+        community,
+        sub_community,
+        district,
+        state,
+        country,
+        education,
+        occupation,
+        profile_photo
+      `)
+      .eq('status', 'approved')
+      .neq('id', session.user.id)
+      .order('full_name', { ascending: true });
+
+    if (!active) return;
+
+    if (error) {
+      console.error('Community members loading error:', error);
+      setMessage('Unable to load community members.');
+      setCommunityMembers([]);
+    } else {
+      setCommunityMembers(data || []);
+    }
+
+    setCommunityLoading(false);
+  }
+
+  loadCommunityMembers();
+
+  return () => {
+    active = false;
+  };
+}, [dashboardSection, session]);       
   // Website translations
   const copy = {
     English: {
@@ -657,34 +708,7 @@ useEffect(() => {
   </button>
 
 </div>
-{dashboardSection === 'Dashboard' && (
-  <div className="notice">
-    <h3>Welcome to your Dashboard ❤️</h3>
-    <p>Manage your Hammar Joree account.</p>
-  </div>
-)}
-
-{dashboardSection === 'My Profile' && (
-  <div>
-    {/* Keep your existing My Profile code here */}
-  </div>
-)}
-
-{dashboardSection === 'Find a Life Partner' && (
-  <div className="notice">
-    <h3>❤️ Find a Life Partner</h3>
-    <p>Discover compatible members of the Bihari community.</p>
-  </div>
-)}
-
-{dashboardSection === 'Community Members' && (
-  <div className="notice">
-    <h3>🤝 Community Members</h3>
-    <p>Connect with approved Hammar Joree members.</p>
-  </div>
-)}
-  
-    <div className="dashboard-content">
+  <div className="dashboard-content">
     {dashboardSection === 'Dashboard' && (
         <>
           <h3>Welcome to your Member Dashboard</h3>
@@ -798,7 +822,97 @@ useEffect(() => {
           </p>
         </>
       )}
+{/* Community Members */}
+{dashboardSection === 'Community Members' && (
+  <>
+    <h3>🤝 Community Members</h3>
 
+    <p>
+      Discover and connect with approved members
+      of the Hammar Joree community.
+    </p>
+
+    <input
+      type="search"
+      placeholder="Search by name, district or state..."
+      value={communitySearch}
+      onChange={e => setCommunitySearch(e.target.value)}
+    />
+
+    {communityLoading ? (
+      <p>Loading community members...</p>
+    ) : (
+      <>
+        {communityMembers
+          .filter(member =>
+            [
+              member.full_name,
+              member.community,
+              member.sub_community,
+              member.district,
+              member.state
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase()
+              .includes(communitySearch.toLowerCase())
+          )
+          .map(member => (
+            <div className="notice" key={member.id}>
+
+              {member.profile_photo && (
+                <img
+                  src={member.profile_photo}
+                  alt="Member profile"
+                  className="brand-logo"
+                />
+              )}
+
+              <h3>{member.full_name || 'Hammar Joree Member'}</h3>
+
+              <p>
+                {member.community}
+                {member.sub_community
+                  ? ` · ${member.sub_community}`
+                  : ''}
+              </p>
+
+              <p>
+                📍 {[member.district, member.state, member.country]
+                  .filter(Boolean)
+                  .join(', ')}
+              </p>
+
+              {member.education && (
+                <p>Education: {member.education}</p>
+              )}
+
+              {member.occupation && (
+                <p>Occupation: {member.occupation}</p>
+              )}
+
+            </div>
+          ))}
+
+        {communityMembers.filter(member =>
+          [
+            member.full_name,
+            member.community,
+            member.sub_community,
+            member.district,
+            member.state
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(communitySearch.toLowerCase())
+        ).length === 0 && (
+          <p>No matching approved members found.</p>
+        )}
+      </>
+    )}
+  </>
+)}
     </div>
 
     {/* Logout */}
