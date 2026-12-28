@@ -772,16 +772,16 @@ useEffect(() => {
         </>
       )}
 
-      {/* Find a Life Partner */}
-      {dashboardSection === 'Find a Life Partner' && (
-        <>
-          <h3>Find a Life Partner</h3>
-          <p>
-            Member search will be available after
-            its development and database integration.
-          </p>
-        </>
-      )}
+  
+{/* Find a Life Partner */}
+{dashboardSection === 'Find a Life Partner' && (
+  <>
+    <h3>❤️ Find a Life Partner</h3>
+    <p>
+      Discover compatible members of the Bihari community.
+    </p>
+  </>
+)}
 
       {/* Community Members */}
       {dashboardSection === 'Community Members' && (
