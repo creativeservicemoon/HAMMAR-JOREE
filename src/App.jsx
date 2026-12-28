@@ -678,7 +678,8 @@ useEffect(() => {
     <p>Connect with approved Hammar Joree members.</p>
   </div>
 )}
-<div className="dashboard-content">
+  </div>
+    <div className="dashboard-content">
     {dashboardSection === 'Dashboard' && (
         <>
           <h3>Welcome to your Member Dashboard</h3>
