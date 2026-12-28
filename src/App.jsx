@@ -801,7 +801,6 @@ useEffect(() => {
         </>
       )}
 
-  
 {/* Find a Life Partner */}
 {dashboardSection === 'Find a Life Partner' && (
   <>
@@ -812,16 +811,6 @@ useEffect(() => {
   </>
 )}
 
-      {/* Community Members */}
-      {dashboardSection === 'Community Members' && (
-        <>
-          <h3>Community Members</h3>
-          <p>
-            Community member discovery will be available
-            in a future development phase.
-          </p>
-        </>
-      )}
 {/* Community Members */}
 {dashboardSection === 'Community Members' && (
   <>
