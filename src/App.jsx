@@ -658,7 +658,7 @@ useEffect(() => {
     <p>Manage your Hammar Joree account.</p>
   </div>
 )}
-
+{dashboardSection === 'Find a Life Partner' && (
 {dashboardSection === 'My Profile' && (
   <div>
     {/* Keep your existing My Profile code here */}
