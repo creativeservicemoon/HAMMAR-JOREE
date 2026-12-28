@@ -39,6 +39,11 @@ export default function App() {
 
 const [profileLoading, setProfileLoading] = useState(false);
 const [profileSaving, setProfileSaving] = useState(false);
+// Community Members
+
+const [communityMembers, setCommunityMembers] = useState([]);
+const [communityLoading, setCommunityLoading] = useState(false);
+const [communitySearch, setCommunitySearch] = useState('');  
   
   // Check session and listen for authentication changes
   useEffect(() => {
