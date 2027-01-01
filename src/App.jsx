@@ -710,7 +710,14 @@ useEffect(() => {
   >
     🤝 Community Members
   </button>
-
+  {isAdmin && (
+    <button
+      type="button"
+      onClick={() => setDashboardSection('Admin Panel')}
+    >
+      🛡️ Admin Panel
+    </button>
+  )}
 </div>
   <div className="dashboard-content">
     {dashboardSection === 'Dashboard' && (
