@@ -117,6 +117,8 @@ useEffect(() => {
       console.error('Profile loading error:', error);
       setMessage('Unable to load your profile.');
     } else if (data) {
+  setIsAdmin(data.is_admin === true);
+      
       setProfile(prev => ({
         ...prev,
         ...data
