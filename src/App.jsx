@@ -20,8 +20,10 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
 
   // Dashboard navigation
-  const [dashboardSection, setDashboardSection] = useState('Dashboard');
-  const [profile, setProfile] = useState({
+const [dashboardSection, setDashboardSection] = useState('Dashboard');
+const [isAdmin, setIsAdmin] = useState(false);
+
+const [profile, setProfile] = useState({
   full_name: '',
   date_of_birth: '',
   gender: '',
