@@ -49,6 +49,7 @@ const [communitySearch, setCommunitySearch] = useState('');
 
 const [pendingMembers, setPendingMembers] = useState([]);
 const [pendingLoading, setPendingLoading] = useState(false);
+const [adminActionLoading, setAdminActionLoading] = useState('');  
   // Check session and listen for authentication changes
   useEffect(() => {
     let mounted = true;
