@@ -789,10 +789,25 @@ useEffect(() => {
           <p>Welcome, Founder / Administrator.</p>
 
           <h4>Member Approval Management</h4>
-          <p>
-            Pending member approval management
-            will be available here.
-          </p>
+
+{pendingLoading ? (
+  <p>Loading pending members...</p>
+) : pendingMembers.length === 0 ? (
+  <p>No pending member registrations found.</p>
+) : (
+  <div className="pending-members-list">
+    {pendingMembers.map((member) => (
+      <div key={member.id} className="member-card">
+        <h4>{member.full_name || 'Unnamed Member'}</h4>
+        <p>Email: {member.email || 'Not available'}</p>
+        <p>Community: {member.community || 'Not provided'}</p>
+        <p>District: {member.district || 'Not provided'}</p>
+        <p>State: {member.state || 'Not provided'}</p>
+        <p>Status: Pending</p>
+      </div>
+    ))}
+  </div>
+)}
         </>
       )}
       {/* My Profile */}
