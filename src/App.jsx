@@ -46,6 +46,7 @@ const [profileSaving, setProfileSaving] = useState(false);
 const [communityMembers, setCommunityMembers] = useState([]);
 const [communityLoading, setCommunityLoading] = useState(false);
 const [communitySearch, setCommunitySearch] = useState('');  
+
 const [pendingMembers, setPendingMembers] = useState([]);
 const [pendingLoading, setPendingLoading] = useState(false);
   // Check session and listen for authentication changes
