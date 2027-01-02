@@ -729,7 +729,19 @@ useEffect(() => {
           </p>
         </>
       )}
+      {/* Admin Panel */}
+      {isAdmin && dashboardSection === 'Admin Panel' && (
+        <>
+          <h3>🛡️ HAMMAR JOREE Admin Panel</h3>
+          <p>Welcome, Founder / Administrator.</p>
 
+          <h4>Member Approval Management</h4>
+          <p>
+            Pending member approval management
+            will be available here.
+          </p>
+        </>
+      )}
       {/* My Profile */}
       {dashboardSection === 'My Profile' && (
         <>
