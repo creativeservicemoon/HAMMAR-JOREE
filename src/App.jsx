@@ -848,7 +848,30 @@ const copy = {
         <p>District: {member.district || 'Not provided'}</p>
         <p>State: {member.state || 'Not provided'}</p>
         <p>Status: Pending</p>
-      </div>
+
+<div className="admin-member-actions">
+  <button
+    type="button"
+    disabled={adminActionLoading === member.id}
+    onClick={() => updateMemberStatus(member.id, 'approved')}
+  >
+    {adminActionLoading === member.id
+      ? 'Please wait...'
+      : '✅ Approve'}
+  </button>
+
+  <button
+    type="button"
+    disabled={adminActionLoading === member.id}
+    onClick={() => updateMemberStatus(member.id, 'rejected')}
+  >
+    {adminActionLoading === member.id
+      ? 'Please wait...'
+      : '❌ Reject'}
+  </button>
+</div>
+
+</div>
     ))}
   </div>
 )}
