@@ -187,7 +187,58 @@ useEffect(() => {
   return () => {
     active = false;
   };
-}, [dashboardSection, session]);       
+}, [dashboardSection, session]);  
+  
+  // Load pending members for Founder / Admin
+  useEffect(() => {
+    let active = true;
+
+    async function loadPendingMembers() {
+      if (
+        dashboardSection !== 'Admin Panel' ||
+        !session?.user?.id ||
+        !isAdmin
+      ) {
+        return;
+      }
+
+      setPendingLoading(true);
+
+      const { data, error } = await supabase
+        .from('profiles')
+        .select(`
+          id,
+          full_name,
+          email,
+          community,
+          sub_community,
+          district,
+          state,
+          country,
+          created_at
+        `)
+        .eq('status', 'pending')
+        .order('created_at', { ascending: true });
+
+      if (!active) return;
+
+      if (error) {
+        console.error('Pending members loading error:', error);
+        setMessage('Unable to load pending members.');
+        setPendingMembers([]);
+      } else {
+        setPendingMembers(data || []);
+      }
+
+      setPendingLoading(false);
+    }
+
+    loadPendingMembers();
+
+    return () => {
+      active = false;
+    };
+  }, [dashboardSection, session, isAdmin]);
   // Website translations
   const copy = {
     English: {
