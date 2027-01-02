@@ -240,8 +240,51 @@ useEffect(() => {
       active = false;
     };
   }, [dashboardSection, session, isAdmin]);
-  // Website translations
-  const copy = {
+
+// Approve or reject pending members
+async function updateMemberStatus(memberId, newStatus) {
+  if (!isAdmin || !session?.user?.id) {
+    setMessage('Administrator access required.');
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Are you sure you want to ${newStatus} this member?`
+  );
+
+  if (!confirmed) return;
+
+  setAdminActionLoading(memberId);
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ status: newStatus })
+    .eq('id', memberId)
+    .eq('status', 'pending')
+    .select('id');
+
+  if (error) {
+    console.error('Member approval error:', error);
+    setMessage('Unable to update member status.');
+  } else if (!data || data.length === 0) {
+    setMessage('Member status was not changed. Please refresh.');
+  } else {
+    setMessage(
+      newStatus === 'approved'
+        ? 'Member approved successfully!'
+        : 'Member rejected successfully!'
+    );
+
+    setPendingMembers(prev =>
+      prev.filter(member => member.id !== memberId)
+    );
+  }
+
+  setAdminActionLoading('');
+}
+
+// Website translations
+const copy = {
     English: {
       heading: 'Find your connection. Celebrate your community.',
       intro: 'A community platform created for people of Bihari society to connect, discover friendships and find a life partner.',
